@@ -475,14 +475,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         }
       });
 
+      // HubSpot tracking cookie (hutk) links this submission to the visitor's page views
+      function getHubspotCookie() {
+        const m = document.cookie.match(/(?:^|;\s*)hubspotutk=([^;]+)/);
+        return m ? m[1] : null;
+      }
+
+      const context = { pageUri: window.location.href, pageName: document.title };
+      const hutk = getHubspotCookie();
+      if (hutk) context.hutk = hutk;
+
       // Prepare HubSpot API payload
-      const hubspotData = {
-        fields: fields,
-        context: {
-          pageUri: window.location.href,
-          pageName: document.title
-        }
-      };
+      const hubspotData = { fields: fields, context: context };
 
       try {
         const response = await fetch(
@@ -497,6 +501,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         );
 
         if (response.ok) {
+          // Count a real lead in GA4 (via GTM). No personal data goes in the dataLayer.
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            event: 'generate_lead',
+            form_name: 'book_demo'
+          });
+
           // Success! Show success message
           form.style.display = 'none';
           document.querySelector('.demo-form-header').style.display = 'none';
