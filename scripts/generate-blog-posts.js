@@ -7,6 +7,10 @@
 // before for old #slug hash links - this script only adds new files, it
 // doesn't change how that template renders.
 //
+// It also rewrites sitemap.xml at the site root (the fixed pages in
+// SITEMAP_STATIC_PAGES plus one entry per published post), so the sitemap
+// stays in step with the sheet every time this script runs.
+//
 // Run with: node scripts/generate-blog-posts.js
 
 const fs = require('fs');
@@ -16,6 +20,23 @@ const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vS
 const SITE_URL = 'https://everyaisle.com';
 const TEMPLATE_PATH = path.join(__dirname, '..', 'insights', 'post', 'index.html');
 const OUTPUT_ROOT = path.join(__dirname, '..', 'insights', 'post');
+const SITEMAP_PATH = path.join(__dirname, '..', 'sitemap.xml');
+
+// Public pages listed in sitemap.xml besides the blog posts. Add a page here
+// when it goes live. Leave out templates (/insights/post/, /insights/category/),
+// /partials/, /error.html and asset folders.
+const SITEMAP_STATIC_PAGES = [
+  '/',
+  '/products/',
+  '/whyeveryaisle/',
+  '/ourstory/',
+  '/ourteam/',
+  '/insights/',
+  '/bookdemo/',
+  '/contactus/',
+  '/privacy/',
+  '/terms/'
+];
 
 // Mirrors FALLBACK_META_TITLES in insights/post/index.html. Keep in sync
 // until every listed slug has a real metaTitle filled in on the sheet.
@@ -135,6 +156,42 @@ function escapeAttr(str) {
     .replace(/>/g, '&gt;');
 }
 
+function escapeXml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+// Sheet dates are M/D/YYYY; sitemap <lastmod> wants YYYY-MM-DD. Returns null
+// for anything unrecognised so a bad cell drops <lastmod> instead of
+// publishing an invalid date.
+function toSitemapDate(value) {
+  const v = String(value || '').trim();
+  let m = v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (m) return `${m[3]}-${m[1].padStart(2, '0')}-${m[2].padStart(2, '0')}`;
+  m = v.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+  return null;
+}
+
+function buildSitemap(posts) {
+  const entries = SITEMAP_STATIC_PAGES.map(p => `  <url><loc>${escapeXml(SITE_URL + p)}</loc></url>`);
+  const sorted = [...posts].sort((a, b) => (toSitemapDate(b.publishDate) || '').localeCompare(toSitemapDate(a.publishDate) || ''));
+  for (const post of sorted) {
+    const loc = escapeXml(`${SITE_URL}/insights/post/${post.slug}/`);
+    const lastmod = toSitemapDate(post.publishDate);
+    entries.push(lastmod
+      ? `  <url><loc>${loc}</loc><lastmod>${lastmod}</lastmod></url>`
+      : `  <url><loc>${loc}</loc></url>`);
+  }
+  return '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    entries.join('\n') + '\n</urlset>\n';
+}
+
 // split/join instead of String.replace so "$" in sheet content is never
 // treated as a replacement pattern. Throws if the template anchor is gone,
 // so a template edit can't silently produce pages with placeholder metadata.
@@ -175,6 +232,7 @@ async function main() {
 
   const template = fs.readFileSync(TEMPLATE_PATH, 'utf8');
   const slugs = new Set();
+  const sitemapPosts = [];
 
   for (const post of posts) {
     if (!post.slug) {
@@ -182,6 +240,7 @@ async function main() {
       continue;
     }
     slugs.add(post.slug);
+    sitemapPosts.push(post);
     const html = buildPage(template, post);
     const dir = path.join(OUTPUT_ROOT, post.slug);
     fs.mkdirSync(dir, { recursive: true });
@@ -199,6 +258,9 @@ async function main() {
       console.log(`Removed stale insights/post/${entry.name}/`);
     }
   }
+
+  fs.writeFileSync(SITEMAP_PATH, buildSitemap(sitemapPosts));
+  console.log(`Wrote sitemap.xml (${SITEMAP_STATIC_PAGES.length} pages + ${sitemapPosts.length} posts)`);
 
   console.log('Done.');
 }
