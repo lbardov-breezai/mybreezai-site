@@ -22,6 +22,21 @@
       ad_personalization: 'granted', analytics_storage: 'granted'
     });
 
+    // Apply a choice made on an earlier visit right away, so this page's first
+    // GA4 hit already follows it (HubSpot's own report comes too late for that).
+    // HubSpot cookie categories: 1 = analytics, 2 = advertisement.
+    var _hsPref = document.cookie.match(/(?:^|; )__hs_cookie_cat_pref=([^;]*)/);
+    if (_hsPref) {
+      var _hsA = /(?:^|_)1:true/.test(_hsPref[1]);
+      var _hsAd = /(?:^|_)2:true/.test(_hsPref[1]);
+      gtag('consent', 'update', {
+        analytics_storage: _hsA ? 'granted' : 'denied',
+        ad_storage: _hsAd ? 'granted' : 'denied',
+        ad_user_data: _hsAd ? 'granted' : 'denied',
+        ad_personalization: _hsAd ? 'granted' : 'denied'
+      });
+    }
+
     // Pass the visitor's HubSpot banner choice on to Google
     var _hsp = window._hsp = window._hsp || [];
     _hsp.push(['addPrivacyConsentListener', function (consent) {
