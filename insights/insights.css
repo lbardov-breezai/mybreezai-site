@@ -778,6 +778,7 @@
     margin-bottom: 1rem;
 }
 
+.newsletter-card h1,
 .newsletter-card h2 {
     font-family: 'IBM Plex Serif', serif;
     font-size: var(--h2-compact-size);
@@ -847,6 +848,42 @@
     margin-top: 0.75rem;
 }
 
+.form-note a {
+    color: var(--teal-500);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* /subscribe/: the signup card on its own page, clear of the fixed header */
+.subscribe-page {
+    padding-top: 9rem;
+    padding-bottom: 6rem;
+}
+
+/* Marketing consent checkbox under the email field */
+.newsletter-form .consent {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: 0.6rem;
+    margin-top: 1rem;
+    max-width: 520px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    text-align: left;
+    cursor: pointer;
+}
+
+.newsletter-form .consent input {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin: 0.15rem 0 0;
+    accent-color: var(--teal-500);
+    cursor: pointer;
+}
+
 /* Newsletter Success State */
 .newsletter-success {
     display: none;
@@ -869,6 +906,7 @@
     color: var(--white);
 }
 
+.newsletter-success h2,
 .newsletter-success h3 {
     font-family: 'IBM Plex Serif', serif;
     font-size: var(--h3-size);

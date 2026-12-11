@@ -86,7 +86,7 @@
 
   <link rel="stylesheet" href="/styles.css?v=71">
   <link rel="stylesheet" href="/hamburgermenu.css?v=2">
-  <link rel="stylesheet" href="insights.css?v=36">
+  <link rel="stylesheet" href="insights.css?v=37">
 
   <!-- HubSpot Tracking Code -->
   <script type="text/javascript" id="hs-script-loader" async defer src="//js-na2.hs-scripts.com/244231130.js"></script>
@@ -212,9 +212,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="newsletter-section">
     <div class="newsletter-card reveal">
       <div class="newsletter-content">
-        <span class="newsletter-label" id="newsletterLabel1">Stay Updated</span>
-        <h2 id="newsletterLabel2">Get the latest from EVERYAISLE</h2>
-        <p id="newsletterLabel3">Subscribe to receive new articles, product updates, and industry insights directly in
+        <span class="newsletter-label" id="newsletterLabel1" data-newsletter-hide-on-success>Stay Updated</span>
+        <h2 id="newsletterLabel2" data-newsletter-hide-on-success>Get the latest from EVERYAISLE</h2>
+        <p id="newsletterLabel3" data-newsletter-hide-on-success>Subscribe to receive new articles, product updates, and industry insights directly in
           your inbox.</p>
 
         <form class="newsletter-form" id="newsletterForm" data-hs-do-not-collect="true">
@@ -222,7 +222,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <input type="email" class="form-input" name="email" placeholder="Enter your email" required>
             <button type="submit" class="form-btn">Subscribe</button>
           </div>
-          <p class="form-note">No spam, unsubscribe anytime.</p>
+          <label class="consent">
+            <input type="checkbox" name="marketing_consent" required>
+            Yes, send me EVERYAISLE retailer insights and product updates. I can unsubscribe at any time.
+          </label>
+          <p class="form-note">See our <a href="/privacy/">Privacy Policy</a>.</p>
         </form>
 
         <!-- Success State -->
@@ -241,7 +245,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p>Something went wrong. Please try again.</p>
         </div>
       </div>
-      <div class="newsletter-decoration" id="newsletterDecoration">
+      <div class="newsletter-decoration" id="newsletterDecoration" data-newsletter-hide-on-success>
         <svg viewBox="0 0 200 200" fill="none">
           <circle cx="100" cy="100" r="80" stroke="currentColor" stroke-width="0.5" opacity="0.3" />
           <circle cx="100" cy="100" r="60" stroke="currentColor" stroke-width="0.5" opacity="0.4" />
@@ -298,10 +302,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </script>
 
   <script src="/insights/blog.js?v=1"></script>
+  <script src="/insights/newsletter.js?v=1"></script>
   <script>
-    const HUBSPOT_PORTAL_ID = '244231130';
-    const HUBSPOT_NEWSLETTER_FORM_ID = 'fbf9e8be-47f5-49b4-803f-afbd7afefc53';
-
     // Categories rendered above the newsletter; the rest go below it
     const CATEGORIES_ABOVE_NEWSLETTER = ['breez-in-the-news'];
 
@@ -407,113 +409,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     document.addEventListener('DOMContentLoaded', () => {
       // Load posts
       loadBlogPosts();
-
-      // Newsletter form submission with HubSpot API
-      const newsletterForm = document.getElementById('newsletterForm');
-      const newsletterSuccess = document.getElementById('newsletterSuccess');
-      const newsletterError = document.getElementById('newsletterError');
-      const newsletterDecoration = document.getElementById('newsletterDecoration');
-      const newsletterLabel1 = document.getElementById('newsletterLabel1');
-      const newsletterLabel2 = document.getElementById('newsletterLabel2');
-      const newsletterLabel3 = document.getElementById('newsletterLabel3');
-
-      newsletterForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-
-        // Get submit button and add loading state
-        const submitBtn = newsletterForm.querySelector('.form-btn');
-        const originalText = submitBtn.textContent;
-        submitBtn.textContent = 'Subscribing...';
-        submitBtn.disabled = true;
-        newsletterError.style.display = 'none';
-
-        // Get email value
-        const email = newsletterForm.querySelector('input[name="email"]').value;
-
-        // Get HubSpot tracking cookie (hutk) for contact association
-        function getHubspotCookie() {
-          const cookies = document.cookie.split(';');
-          for (let cookie of cookies) {
-            const [name, value] = cookie.trim().split('=');
-            if (name === 'hubspotutk') {
-              return value;
-            }
-          }
-          return null;
-        }
-
-        const hutk = getHubspotCookie();
-
-        // Build context object
-        const context = {
-          pageUri: window.location.href,
-          pageName: document.title
-        };
-
-        // Add hutk if available (for contact tracking)
-        if (hutk) {
-          context.hutk = hutk;
-        }
-
-        // Prepare HubSpot API payload
-        const hubspotData = {
-          submittedAt: Date.now(),
-          fields: [
-            {
-              name: 'email',
-              value: email
-            }
-          ],
-          context: context
-        };
-
-        try {
-          const response = await fetch(
-            `https://api.hsforms.com/submissions/v3/integration/submit/${HUBSPOT_PORTAL_ID}/${HUBSPOT_NEWSLETTER_FORM_ID}`,
-            {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json'
-              },
-              body: JSON.stringify(hubspotData)
-            }
-          );
-
-          const responseData = await response.json();
-
-          if (response.ok) {
-            // Success! Hide form, show success message
-            newsletterForm.style.display = 'none';
-            newsletterLabel1.style.display = 'none';
-            newsletterLabel2.style.display = 'none';
-            newsletterLabel3.style.display = 'none';
-            newsletterDecoration.style.display = 'none';
-            newsletterSuccess.style.display = 'block';
-          } else {
-            // Handle HubSpot errors
-            console.error('HubSpot submission error:', responseData);
-
-            // Show specific error if available
-            if (responseData.errors && responseData.errors.length > 0) {
-              const errorMsg = responseData.errors.map(e => e.message).join(', ');
-              newsletterError.querySelector('p').textContent = errorMsg;
-            }
-
-            newsletterError.style.display = 'block';
-
-            // Restore button
-            submitBtn.textContent = originalText;
-            submitBtn.disabled = false;
-          }
-        } catch (error) {
-          console.error('Network error:', error);
-          newsletterError.style.display = 'block';
-
-          // Restore button
-          submitBtn.textContent = originalText;
-          submitBtn.disabled = false;
-        }
-      });
     });
 
     // Header scroll effect

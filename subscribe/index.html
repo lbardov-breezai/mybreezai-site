@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Consent mode: must come before Google Tag Manager -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // EU, EEA, UK, Switzerland: denied until the visitor accepts
+    gtag('consent', 'default', {
+      ad_storage: 'denied', ad_user_data: 'denied',
+      ad_personalization: 'denied', analytics_storage: 'denied',
+      region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE',
+        'IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE',
+        'IS','LI','NO','GB','CH'],
+      wait_for_update: 500
+    });
+    // Everyone else: granted unless they click Decline
+    gtag('consent', 'default', {
+      ad_storage: 'granted', ad_user_data: 'granted',
+      ad_personalization: 'granted', analytics_storage: 'granted'
+    });
+
+    // Apply a choice made on an earlier visit right away, so this page's first
+    // GA4 hit already follows it (HubSpot's own report comes too late for that).
+    // HubSpot cookie categories: 1 = analytics, 2 = advertisement.
+    var _hsPref = document.cookie.match(/(?:^|; )__hs_cookie_cat_pref=([^;]*)/);
+    if (_hsPref) {
+      var _hsA = /(?:^|_)1:true/.test(_hsPref[1]);
+      var _hsAd = /(?:^|_)2:true/.test(_hsPref[1]);
+      gtag('consent', 'update', {
+        analytics_storage: _hsA ? 'granted' : 'denied',
+        ad_storage: _hsAd ? 'granted' : 'denied',
+        ad_user_data: _hsAd ? 'granted' : 'denied',
+        ad_personalization: _hsAd ? 'granted' : 'denied'
+      });
+    }
+
+    // Pass the visitor's HubSpot banner choice on to Google
+    var _hsp = window._hsp = window._hsp || [];
+    _hsp.push(['addPrivacyConsentListener', function (consent) {
+      var c = consent.categories || {};
+      var analytics = consent.allowed || c.analytics;
+      var ads = consent.allowed || c.advertisement;
+      gtag('consent', 'update', {
+        analytics_storage: analytics ? 'granted' : 'denied',
+        ad_storage: ads ? 'granted' : 'denied',
+        ad_user_data: ads ? 'granted' : 'denied',
+        ad_personalization: ads ? 'granted' : 'denied'
+      });
+    }]);
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-MZFDJ52P');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subscribe | EVERYAISLE</title>
+  <meta name="description" content="Subscribe to EVERYAISLE retailer insights and product updates for independent grocers.">
+  <meta name="robots" content="noindex">
+
+  <meta property="og:title" content="Subscribe | EVERYAISLE">
+  <meta property="og:description" content="Retailer insights and product updates from EVERYAISLE for independent grocers.">
+  <link rel="canonical" href="https://everyaisle.com/subscribe/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EVERYAISLE">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Subscribe | EVERYAISLE">
+  <meta name="twitter:description" content="Retailer insights and product updates from EVERYAISLE for independent grocers.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+  <link rel="icon" href="/favicon/favicon.ico">
+  <link rel="manifest" href="/favicon/site.webmanifest">
+
+  <link rel="stylesheet" href="/styles.css?v=71">
+  <link rel="stylesheet" href="/hamburgermenu.css?v=2">
+  <link rel="stylesheet" href="/insights/insights.css?v=37">
+
+</head>
+
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MZFDJ52P"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+  <!-- Header Partial -->
+  <div id="header-placeholder" style="min-height: 80px;"></div>
+
+  <script>
+    fetch('/partials/header.html')
+      .then(function (r) { return r.text(); })
+      .then(function (html) {
+        document.getElementById('header-placeholder').innerHTML = html;
+        initializeHeader();
+      });
+
+    function initializeHeader() {
+      var btn = document.getElementById('mobileMenuBtn');
+      var menu = document.getElementById('mobileMenu');
+      var dropdownTriggers = document.querySelectorAll('.mobile-menu-dropdown-trigger');
+      var menuLinks = document.querySelectorAll('.mobile-menu-link, .mobile-menu-dropdown-items a, .mobile-menu-demo a');
+
+      if (!btn || !menu) return;
+
+      btn.addEventListener('click', function () {
+        btn.classList.toggle('active');
+        menu.classList.toggle('active');
+        document.body.classList.toggle('menu-open');
+      });
+
+      dropdownTriggers.forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          trigger.parentElement.classList.toggle('open');
+        });
+      });
+
+      menuLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          btn.classList.remove('active');
+          menu.classList.remove('active');
+          document.body.classList.remove('menu-open');
+        });
+      });
+
+      window.addEventListener('resize', function () {
+        if (window.innerWidth > 1000) {
+          btn.classList.remove('active');
+          menu.classList.remove('active');
+          document.body.classList.remove('menu-open');
+        }
+      });
+
+      // Mark the active nav link based on current URL
+      var path = window.location.pathname;
+      document.querySelectorAll('.nav-link, .mobile-menu-link').forEach(function (link) {
+        if (link.getAttribute('href') === path) {
+          link.classList.add('nav-link--active');
+        }
+      });
+    }
+  </script>
+
+  <!-- Newsletter Signup (opt-in link used in campaign emails) -->
+  <main class="newsletter-section subscribe-page">
+    <div class="newsletter-card">
+      <div class="newsletter-content">
+        <span class="newsletter-label" data-newsletter-hide-on-success>Stay Updated</span>
+        <h1 data-newsletter-hide-on-success>Get the latest from EVERYAISLE</h1>
+        <p data-newsletter-hide-on-success>Subscribe to receive new articles, product updates, and industry insights directly in
+          your inbox.</p>
+
+        <form class="newsletter-form" id="newsletterForm" data-hs-do-not-collect="true">
+          <div class="form-row">
+            <input type="email" class="form-input" name="email" placeholder="Enter your email" aria-label="Email address" required>
+            <button type="submit" class="form-btn">Subscribe</button>
+          </div>
+          <label class="consent">
+            <input type="checkbox" name="marketing_consent" required>
+            Yes, send me EVERYAISLE retailer insights and product updates. I can unsubscribe at any time.
+          </label>
+          <p class="form-note">See our <a href="/privacy/">Privacy Policy</a>.</p>
+        </form>
+
+        <!-- Success State -->
+        <div class="newsletter-success" id="newsletterSuccess">
+          <div class="newsletter-success-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <h2>You're subscribed!</h2>
+          <p>Thanks for joining. You'll receive our latest articles and updates in your inbox.</p>
+        </div>
+
+        <!-- Error State -->
+        <div class="newsletter-error" id="newsletterError">
+          <p>Something went wrong. Please try again.</p>
+        </div>
+      </div>
+      <div class="newsletter-decoration" data-newsletter-hide-on-success>
+        <svg viewBox="0 0 200 200" fill="none">
+          <circle cx="100" cy="100" r="80" stroke="currentColor" stroke-width="0.5" opacity="0.3" />
+          <circle cx="100" cy="100" r="60" stroke="currentColor" stroke-width="0.5" opacity="0.4" />
+          <circle cx="100" cy="100" r="40" stroke="currentColor" stroke-width="0.5" opacity="0.5" />
+          <circle cx="100" cy="100" r="20" fill="currentColor" opacity="0.1" />
+        </svg>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer Partial -->
+  <div id="footer-placeholder"></div>
+
+  <script>
+    fetch('/partials/footer.html')
+      .then(function (r) { return r.text(); })
+      .then(function (html) {
+        document.getElementById('footer-placeholder').innerHTML = html;
+      });
+  </script>
+
+  <script src="/insights/newsletter.js?v=1"></script>
+  <script>
+    // Header scroll effect (the header partial loads asynchronously, so look it up each time)
+    const handleScroll = () => {
+      const header = document.getElementById('header');
+      if (header) header.classList.toggle('scrolled', window.scrollY > 50);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+  </script>
+  <!-- Start of HubSpot Embed Code -->
+  <script type="text/javascript" id="hs-script-loader" async defer src="//js-na2.hs-scripts.com/244231130.js"></script>
+  <!-- End of HubSpot Embed Code -->
+</body>
+
+</html>
