@@ -36,6 +36,23 @@
     --h3-size: 1.25rem;
     --h3-lg-size: 1.35rem;
     --h3-line-height: 1.35;
+
+    /* Body text scale — the only two sizes for sans (Inter) text on the site.
+       --text-body: paragraphs, descriptions, list items, buttons.
+       --text-small: labels, eyebrows, badges, meta (dates, roles), captions,
+       form labels/hints, nav and footer. Both step down on phones below. */
+    --text-body: 1rem;      /* 16px */
+    --text-small: 0.875rem; /* 14px */
+    /* Form fields stay at 16px everywhere: below that, iOS Safari zooms the
+       page in when a field is focused. */
+    --text-input: 1rem;
+}
+
+@media (max-width: 768px) {
+    :root {
+        --text-body: 0.875rem; /* 14px */
+        --text-small: 0.75rem; /* 12px */
+    }
 }
 
 * {
@@ -53,6 +70,7 @@ body {
     font-family: 'Inter', sans-serif;
     background-color: var(--cream);
     color: var(--text-primary);
+    font-size: var(--text-body);
     line-height: 1.45;
     overflow-x: hidden;
 }
@@ -230,7 +248,7 @@ body {
     background: #F4B642;
     color: #102A50;
     font-family: 'Inter', sans-serif;
-    font-size: 14px;
+    font-size: var(--text-small);
     font-weight: 600;
     line-height: 1;
     white-space: nowrap;
@@ -354,7 +372,7 @@ body {
     text-decoration: none;
     color: var(--text-primary);
     font-weight: 500;
-    font-size: 0.95rem;
+    font-size: var(--text-small);
     transition: color 0.2s ease;
     position: relative;
 }
@@ -414,7 +432,7 @@ body {
     padding: 0.75rem 1rem;
     text-decoration: none;
     color: var(--text-primary);
-    font-size: 0.9rem;
+    font-size: var(--text-small);
     border-radius: 10px;
     white-space: nowrap;
     transition: background 0.2s ease;
@@ -453,7 +471,7 @@ body {
     text-decoration: none;
     border-radius: 100px;
     font-weight: 500;
-    font-size: 0.9rem;
+    font-size: var(--text-small);
     overflow: hidden;
     cursor: pointer;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -611,7 +629,7 @@ body.hero-compact .partners-heading {
     gap: 0.4rem;
     padding: 0.3rem 0.8rem;
     border-radius: 100px;
-    font-size: 0.72rem;
+    font-size: var(--text-small);
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -653,7 +671,7 @@ body.hero-compact .partners-heading {
 /* Small caps line above the H1 question (part of the H1 for SEO, styled as an eyebrow) */
 .hero-eyebrow {
     font-family: 'Inter', sans-serif;
-    font-size: 0.8rem;
+    font-size: var(--text-small);
     font-weight: 700;
     letter-spacing: 0.08em;
     line-height: 1.4;
@@ -712,7 +730,7 @@ body.hero-compact .partners-heading {
 }
 
 .hero-subtitle {
-    font-size: clamp(1rem, 0.9rem + 0.4vw, 1.15rem); /* 16px on phones → 18.4px on desktop */
+    font-size: var(--text-body); /* 16px on phones → 18.4px on desktop */
     color: var(--text-secondary);
     max-width: 780px;
     margin: 0 auto 1rem;
@@ -1211,7 +1229,7 @@ body.intro-active .partners-carousel {
     color: var(--teal-700);
     padding: 0.45rem 1.2rem;
     border-radius: 100px;
-    font-size: 0.82rem;
+    font-size: var(--text-small);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -1277,7 +1295,7 @@ body.intro-active .partners-carousel {
     gap: 0.4rem;
     padding: 0.3rem 0.8rem;
     border-radius: 100px;
-    font-size: 0.72rem;
+    font-size: var(--text-small);
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -1332,7 +1350,7 @@ body.intro-active .partners-carousel {
 }
 
 .product-card-desc {
-    font-size: 1.1rem;
+    font-size: var(--text-body);
     color: var(--text-secondary);
     line-height: 1.6;
     text-align: center;
@@ -1341,7 +1359,7 @@ body.intro-active .partners-carousel {
 
 .product-card-link {
     position: absolute;
-    font-size: 20px;
+    font-size: var(--text-body);
     left: 50%;
     bottom: 28px;
     transform: translateX(-50%);
@@ -1397,7 +1415,7 @@ body.intro-active .partners-carousel {
 }
 
 .stats-header p {
-    font-size: 1.1rem;
+    font-size: var(--text-body);
     opacity: 0.9;
     max-width: 600px;
     margin: 0 auto;
@@ -1452,7 +1470,7 @@ body.intro-active .partners-carousel {
 }
 
 .stat-label {
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     font-weight: 600;
     margin-bottom: 0.5rem;
     text-transform: uppercase;
@@ -1460,7 +1478,7 @@ body.intro-active .partners-carousel {
 }
 
 .stat-desc {
-    font-size: 0.9rem;
+    font-size: var(--text-small);
     opacity: 0.85;
     line-height: 1.5;
     max-width: 460px; /* keep lines readable in the wide 2x2 cards */
@@ -1488,7 +1506,7 @@ body.intro-active .partners-carousel {
     color: var(--teal-700);
     padding: 0.5rem 1.25rem;
     border-radius: 100px;
-    font-size: 0.85rem;
+    font-size: var(--text-small);
     font-weight: 600;
     margin-bottom: 1rem;
     text-transform: uppercase;
@@ -1505,7 +1523,7 @@ body.intro-active .partners-carousel {
 }
 
 .suite-header p {
-    font-size: 1.05rem;
+    font-size: var(--text-body);
     color: var(--text-secondary);
     line-height: 1.6;
 }
@@ -1736,7 +1754,7 @@ body.intro-active .partners-carousel {
 
 .suite-card-eyebrow {
     display: block;
-    font-size: 0.72rem;
+    font-size: var(--text-small);
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -1753,7 +1771,7 @@ body.intro-active .partners-carousel {
 }
 
 .suite-card-desc {
-    font-size: 0.92rem;
+    font-size: var(--text-body);
     color: var(--text-secondary);
     line-height: 1.6;
     margin-bottom: 1.25rem;
@@ -1764,7 +1782,7 @@ body.intro-active .partners-carousel {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    font-size: 0.9rem;
+    font-size: var(--text-small);
     font-weight: 600;
     color: var(--teal-500);
     margin-top: auto;
@@ -1812,7 +1830,7 @@ body.intro-active .partners-carousel {
     color: var(--teal-500);
     padding: 0.5rem 1.25rem;
     border-radius: 100px;
-    font-size: 0.85rem;
+    font-size: var(--text-small);
     font-weight: 600;
     margin-bottom: 1rem;
     text-transform: uppercase;
@@ -1900,7 +1918,7 @@ body.intro-active .partners-carousel {
 }
 
 .cta p {
-    font-size: 1.1rem;
+    font-size: var(--text-body);
     color: rgba(255, 255, 255, 0.9);
     margin-bottom: 2.5rem;
 }
@@ -1922,7 +1940,7 @@ body.intro-active .partners-carousel {
     text-decoration: none;
     border-radius: 100px;
     font-weight: 600;
-    font-size: 1rem;
+    font-size: var(--text-body);
     overflow: hidden;
     cursor: pointer;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -2110,7 +2128,7 @@ body.intro-active .partners-carousel {
 
 .footer-brand-badge span {
     font-weight: 500;
-    font-size: 13px;
+    font-size: var(--text-small);
     line-height: 1.3;
     color: #4e617e;
     white-space: nowrap;
@@ -2118,7 +2136,7 @@ body.intro-active .partners-carousel {
 
 .footer-brand p {
     color: var(--text-secondary);
-    font-size: 0.95rem;
+    font-size: var(--text-small);
     line-height: 1.7;
     margin-top: 16px;
     max-width: 300px;
@@ -2144,7 +2162,7 @@ body.intro-active .partners-carousel {
 .footer-column a {
     color: var(--text-secondary);
     text-decoration: none;
-    font-size: 0.9rem;
+    font-size: var(--text-small);
     transition: color 0.2s ease;
 }
 
@@ -2162,7 +2180,7 @@ body.intro-active .partners-carousel {
 }
 
 .footer-legal {
-    font-size: 0.85rem;
+    font-size: var(--text-small);
     color: var(--text-secondary);
 }
 
@@ -2342,7 +2360,7 @@ body.intro-active .partners-carousel {
 }
 
 .product-feature-desc {
-    font-size: 1.1rem;
+    font-size: var(--text-body);
     color: var(--text-secondary);
     line-height: 1.75;
 }
@@ -2351,7 +2369,7 @@ body.intro-active .partners-carousel {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: 1rem;
+    font-size: var(--text-body);
     font-weight: 600;
     color: var(--text-primary);
     text-decoration: none;
@@ -2373,7 +2391,7 @@ body.intro-active .partners-carousel {
 }
 
 .product-feature-partners-label {
-    font-size: 0.78rem;
+    font-size: var(--text-small);
     color: var(--text-secondary);
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -2403,7 +2421,7 @@ body.intro-active .partners-carousel {
     border: 1px solid rgba(34, 139, 34, 0.2);
     padding: 0.4rem 1rem;
     border-radius: 100px;
-    font-size: 0.82rem;
+    font-size: var(--text-small);
     font-weight: 600;
     letter-spacing: 0.03em;
     width: fit-content;
@@ -2430,7 +2448,7 @@ body.intro-active .partners-carousel {
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    font-size: 0.95rem;
+    font-size: var(--text-body);
     color: var(--text-primary);
     font-weight: 500;
     opacity: 0;
@@ -2472,8 +2490,4 @@ body.intro-active .partners-carousel {
     .product-feature-partners { align-items: center; }
     .product-feature-awg { object-position: center; }
     .product-feature-stats { justify-content: center; }
-}
-
-@media (max-width: 480px) {
-    .product-feature-capabilities li { font-size: 0.9rem; }
 }

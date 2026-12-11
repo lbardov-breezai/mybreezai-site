@@ -24,7 +24,7 @@
 
 .page-hero-label {
     display: inline-block;
-    font-size: 0.85rem;
+    font-size: var(--text-small);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.1em;
@@ -53,7 +53,7 @@
 }
 
 .page-hero-subtitle {
-    font-size: 1.2rem;
+    font-size: var(--text-body);
     color: var(--text-secondary);
     max-width: 900px;
     margin: 0 auto;
@@ -75,7 +75,7 @@
 /* Shared Section Styles */
 .section-label {
     display: inline-block;
-    font-size: 0.8rem;
+    font-size: var(--text-small);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.12em;
@@ -157,7 +157,7 @@
 }
 
 .portrait-title {
-    font-size: 0.9rem;
+    font-size: var(--text-small);
     color: var(--text-secondary);
 }
 
@@ -175,7 +175,7 @@
 }
 
 .vision-text {
-    font-size: 1.1rem;
+    font-size: var(--text-body);
     line-height: 1.85;
     color: var(--text-secondary);
 }
@@ -194,7 +194,7 @@
 }
 
 .vision-highlight {
-    font-size: 1.15rem;
+    font-size: var(--text-body);
     color: var(--text-primary);
     font-weight: 500;
     padding: 1.5rem;
@@ -251,7 +251,7 @@
 }
 
 .mission-lead {
-    font-size: 1.15rem;
+    font-size: var(--text-body);
     line-height: 1.8;
     color: var(--text-secondary);
     text-align: center;
@@ -302,7 +302,7 @@
 }
 
 .value-content p {
-    font-size: 0.9rem;
+    font-size: var(--text-body);
     color: var(--text-secondary);
     line-height: 1.6;
 }
@@ -362,7 +362,7 @@
 }
 
 .story-cta-text {
-    font-size: 1.1rem;
+    font-size: var(--text-body);
     color: rgba(255, 255, 255, 0.9);
     line-height: 1.7;
     margin-bottom: 2rem;
@@ -402,7 +402,7 @@
     text-decoration: none;
     border-radius: 100px;
     font-weight: 600;
-    font-size: 1rem;
+    font-size: var(--text-body);
     overflow: hidden;
     cursor: pointer;
     transition: transform 0.3s ease, box-shadow 0.3s ease;

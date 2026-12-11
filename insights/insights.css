@@ -20,7 +20,7 @@
     color: var(--teal-700);
     padding: 0.5rem 1.25rem;
     border-radius: 100px;
-    font-size: 0.85rem;
+    font-size: var(--text-small);
     font-weight: 600;
     margin-bottom: 1.5rem;
     text-transform: uppercase;
@@ -67,7 +67,7 @@
 }
 
 .blog-hero p {
-    font-size: 1.15rem;
+    font-size: var(--text-body);
     color: var(--text-secondary);
     max-width: 800px;
     margin: 0 auto;
@@ -128,7 +128,7 @@
     background: var(--white);
     color: var(--text-primary);
     font-family: 'Inter', sans-serif;
-    font-size: 0.95rem;
+    font-size: var(--text-body);
     font-weight: 500;
     text-decoration: none;
     transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
@@ -151,7 +151,7 @@
     border-radius: 100px;
     background: var(--aqua-200);
     color: var(--teal-700);
-    font-size: 0.8rem;
+    font-size: var(--text-small);
     font-weight: 600;
     text-align: center;
 }
@@ -177,7 +177,7 @@
     background: var(--white);
     color: var(--text-primary);
     font-family: 'Inter', sans-serif;
-    font-size: 0.9rem;
+    font-size: var(--text-small);
     font-weight: 500;
     text-decoration: none;
     box-shadow: 0 4px 14px rgba(16, 42, 80, 0.06);
@@ -241,7 +241,7 @@
 }
 
 .blog-loading p {
-    font-size: 1rem;
+    font-size: var(--text-body);
     color: var(--text-secondary);
 }
 
@@ -282,7 +282,7 @@
     border: none;
     border-radius: 100px;
     font-family: 'Inter', sans-serif;
-    font-size: 0.95rem;
+    font-size: var(--text-body);
     font-weight: 500;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -395,7 +395,7 @@
     color: var(--teal-700);
     padding: 0.35rem 0.85rem;
     border-radius: 100px;
-    font-size: 0.75rem;
+    font-size: var(--text-small);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.03em;
@@ -407,7 +407,7 @@
 
 .blog-card-date {
     display: block;
-    font-size: 0.85rem;
+    font-size: var(--text-small);
     color: var(--warm-gray);
     margin-bottom: 0.5rem;
 }
@@ -427,7 +427,7 @@
 }
 
 .blog-card-excerpt {
-    font-size: 0.95rem;
+    font-size: var(--text-body);
     color: var(--text-secondary);
     line-height: 1.6;
     margin-bottom: 1.25rem;
@@ -481,13 +481,13 @@
 }
 
 .author-name {
-    font-size: 0.9rem;
+    font-size: var(--text-small);
     font-weight: 500;
     color: var(--text-primary);
 }
 
 .author-role {
-    font-size: 0.8rem;
+    font-size: var(--text-small);
     color: var(--warm-gray);
 }
 
@@ -613,7 +613,7 @@
     color: var(--white);
     padding: 0.5rem 1rem;
     border-radius: 100px;
-    font-size: 0.7rem;
+    font-size: var(--text-small);
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -633,7 +633,7 @@
 .blog-card-featured .blog-card-content::before {
     content: '★ FEATURED';
     display: inline-block;
-    font-size: 0.7rem;
+    font-size: var(--text-small);
     font-weight: 700;
     letter-spacing: 0.12em;
     color: var(--teal-700);
@@ -645,7 +645,7 @@
 }
 
 .blog-card-featured .blog-card-date {
-    font-size: 0.9rem;
+    font-size: var(--text-small);
     color: var(--warm-gray);
     margin-bottom: 0.75rem;
 }
@@ -664,7 +664,7 @@
 .blog-card-featured .blog-card-excerpt {
     -webkit-line-clamp: 3;
     line-clamp: 3;
-    font-size: 1.05rem;
+    font-size: var(--text-body);
     line-height: 1.7;
     color: var(--text-secondary);
     margin-bottom: 1.5rem;
@@ -683,12 +683,12 @@
 }
 
 .blog-card-featured .author-name {
-    font-size: 1rem;
+    font-size: var(--text-body);
     font-weight: 600;
 }
 
 .blog-card-featured .author-role {
-    font-size: 0.85rem;
+    font-size: var(--text-small);
 }
 
 /* Hover state */
@@ -709,10 +709,6 @@
     
     .blog-card-featured .blog-card-title {
         font-size: 1.5rem;
-    }
-    
-    .blog-card-featured .blog-card-excerpt {
-        font-size: 1rem;
     }
 }
 
@@ -735,7 +731,6 @@
     }
     
     .blog-card-featured .blog-card-content::before {
-        font-size: 0.65rem;
         padding: 0.35rem 0.75rem;
     }
 }
@@ -771,7 +766,7 @@
     color: var(--gold-500);
     padding: 0.4rem 1rem;
     border-radius: 100px;
-    font-size: 0.8rem;
+    font-size: var(--text-small);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -790,7 +785,7 @@
 
 .newsletter-card > p,
 .newsletter-content > p {
-    font-size: 1rem;
+    font-size: var(--text-body);
     color: var(--text-secondary);
     line-height: 1.6;
     margin-bottom: 1.5rem;
@@ -808,7 +803,7 @@
     border: 1.5px solid rgba(16, 42, 80, 0.15);
     border-radius: 100px;
     font-family: 'Inter', sans-serif;
-    font-size: 0.95rem;
+    font-size: var(--text-input);
     background: var(--cream);
     color: var(--text-primary);
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -831,7 +826,7 @@
     border: none;
     border-radius: 100px;
     font-family: 'Inter', sans-serif;
-    font-size: 0.95rem;
+    font-size: var(--text-body);
     font-weight: 500;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -843,7 +838,7 @@
 }
 
 .form-note {
-    font-size: 0.85rem;
+    font-size: var(--text-small);
     color: var(--warm-gray);
     margin-top: 0.75rem;
 }
@@ -868,7 +863,7 @@
     gap: 0.6rem;
     margin-top: 1rem;
     max-width: 520px;
-    font-size: 0.9rem;
+    font-size: var(--text-small);
     line-height: 1.5;
     color: var(--text-secondary);
     text-align: left;
@@ -917,7 +912,7 @@
 }
 
 .newsletter-success p {
-    font-size: 0.95rem;
+    font-size: var(--text-body);
     color: var(--text-secondary);
     line-height: 1.6;
     max-width: 320px;
@@ -935,7 +930,7 @@
 }
 
 .newsletter-error p {
-    font-size: 0.9rem;
+    font-size: var(--text-small);
     color: #b91c1c;
     margin: 0;
 }
@@ -994,7 +989,7 @@
 }
 
 .article-loading p {
-    font-size: 1rem;
+    font-size: var(--text-body);
     color: var(--text-secondary);
 }
 
@@ -1075,7 +1070,7 @@
     gap: 0.5rem;
     color: var(--text-secondary);
     text-decoration: none;
-    font-size: 0.95rem;
+    font-size: var(--text-small);
     transition: color 0.2s ease;
 }
 
@@ -1094,7 +1089,7 @@
     color: var(--teal-700);
     padding: 0.4rem 1rem;
     border-radius: 100px;
-    font-size: 0.8rem;
+    font-size: var(--text-small);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -1111,7 +1106,7 @@
 }
 
 .article-excerpt {
-    font-size: 1.2rem;
+    font-size: var(--text-body);
     color: var(--text-secondary);
     line-height: 1.6;
     margin-bottom: 2rem;
@@ -1159,13 +1154,13 @@
 }
 
 .author-details .author-name {
-    font-size: 1rem;
+    font-size: var(--text-body);
     font-weight: 500;
     color: var(--text-primary);
 }
 
 .author-details .author-role {
-    font-size: 0.9rem;
+    font-size: var(--text-small);
     color: var(--warm-gray);
 }
 
@@ -1189,7 +1184,7 @@
 }
 
 .article-date {
-    font-size: 0.95rem;
+    font-size: var(--text-small);
     color: var(--warm-gray);
 }
 
@@ -1235,7 +1230,7 @@
 
 /* ============ ARTICLE BODY ============ */
 .article-body {
-    font-size: 1.1rem;
+    font-size: var(--text-body);
     line-height: 1.8;
     color: var(--text-primary);
     /* styles.css sets text-wrap: balance on <html>. Browsers balance short
@@ -1329,7 +1324,7 @@
     background: var(--cream-dark);
     color: var(--text-secondary);
     border-radius: 100px;
-    font-size: 0.85rem;
+    font-size: var(--text-small);
 }
 
 .article-cta {
@@ -1433,7 +1428,7 @@
 
 .related-card-category {
     display: inline-block;
-    font-size: 0.7rem;
+    font-size: var(--text-small);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -1456,7 +1451,7 @@
 }
 
 .related-card time {
-    font-size: 0.85rem;
+    font-size: var(--text-small);
     color: var(--warm-gray);
 }
 
@@ -1575,7 +1570,7 @@
     color: var(--white);
     padding: 0.5rem 1.25rem;
     border-radius: 100px;
-    font-size: 0.85rem;
+    font-size: var(--text-small);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -1613,7 +1608,7 @@
 }
 
 .coming-soon-text {
-    font-size: 1.1rem;
+    font-size: var(--text-body);
     color: var(--text-secondary);
     line-height: 1.7;
     max-width: 500px;

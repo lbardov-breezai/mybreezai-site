@@ -134,7 +134,7 @@
 }
 
 .groceryaisle-hero-description {
-    font-size: 1.15rem;
+    font-size: var(--text-body);
     color: var(--text-secondary);
     line-height: 1.7;
     margin-bottom: 2.5rem;
@@ -171,7 +171,7 @@
 }
 
 .groceryaisle-hero-nav-label {
-    font-size: 0.75rem;
+    font-size: var(--text-small);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.1em;
@@ -221,7 +221,7 @@
 }
 
 .groceryaisle-hero-nav-text {
-    font-size: 0.95rem;
+    font-size: var(--text-body);
     font-weight: 500;
     white-space: nowrap;
     line-height: 1;
@@ -234,7 +234,7 @@
     padding: 0.15rem 0.45rem;
     background: var(--gold-50);
     border-radius: 100px;
-    font-size: 0.5rem;
+    font-size: var(--text-small);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -255,7 +255,7 @@
     align-items: center;
     gap: 0.5rem;
     color: var(--warm-gray);
-    font-size: 0.85rem;
+    font-size: var(--text-small);
     animation: scroll-bounce 2s ease-in-out infinite;
 }
 
@@ -285,7 +285,7 @@
     text-decoration: none;
     border-radius: 100px;
     font-weight: 600;
-    font-size: 1rem;
+    font-size: var(--text-body);
     transition: all 0.3s ease;
     cursor: pointer;
     border: none;
@@ -341,7 +341,7 @@
 
 .groceryaisle-btn-large {
     padding: 1.25rem 2.25rem;
-    font-size: 1.1rem;
+    font-size: var(--text-body);
 }
 
 /* ============ SECTION BASE STYLES ============ */
@@ -362,7 +362,7 @@
 
 .groceryaisle-section-label {
     display: inline-block;
-    font-size: 0.85rem;
+    font-size: var(--text-small);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.1em;
@@ -380,7 +380,7 @@
 }
 
 .groceryaisle-section-subtitle {
-    font-size: 1.15rem;
+    font-size: var(--text-body);
     color: var(--text-secondary);
     max-width: 700px;
     margin: 0 auto;
@@ -451,7 +451,7 @@
 }
 
 .groceryaisle-overview-lead {
-    font-size: 1.05rem;
+    font-size: var(--text-body);
     color: var(--text-secondary);
     line-height: 1.75;
     margin-bottom: 2rem;
@@ -467,7 +467,7 @@
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    font-size: 0.95rem;
+    font-size: var(--text-body);
     font-weight: 500;
     color: var(--text-primary);
 }
@@ -566,7 +566,7 @@
     padding: 0.35rem 0.85rem;
     background: linear-gradient(135deg, rgba(23, 143, 174, 0.15) 0%, rgba(244, 182, 66, 0.1) 100%);
     border-radius: 100px;
-    font-size: 0.8rem;
+    font-size: var(--text-small);
     font-weight: 600;
     color: var(--teal-700);
     margin-bottom: 1rem;
@@ -1002,7 +1002,7 @@
 }
 
 .groceryaisle-widget-benefit p {
-    font-size: 0.95rem;
+    font-size: var(--text-body);
     color: var(--text-secondary);
     line-height: 1.6;
     padding-left: calc(48px + 0.875rem);
@@ -1082,7 +1082,7 @@
 
 .groceryaisle-split-list span {
     color: var(--text-secondary);
-    font-size: 0.9rem;
+    font-size: var(--text-body);
 }
 
 /* Coupon phone - centered single image */
@@ -1230,7 +1230,7 @@
 }
 
 .groceryaisle-stat-label {
-    font-size: 0.85rem;
+    font-size: var(--text-small);
     opacity: 0.8;
     margin-top: 0.5rem;
     text-transform: uppercase;
@@ -1295,7 +1295,7 @@
 }
 
 .groceryaisle-success-stat-label {
-    font-size: 0.85rem;
+    font-size: var(--text-small);
     opacity: 0.8;
     margin-top: 0.5rem;
     color: white;
@@ -1314,7 +1314,7 @@
 
 .groceryaisle-success-partners>span {
     display: block;
-    font-size: 0.9rem;
+    font-size: var(--text-small);
     color: var(--text-secondary);
 }
 
@@ -1429,7 +1429,7 @@
 }
 
 .groceryaisle-timeline-date {
-    font-size: 0.85rem;
+    font-size: var(--text-small);
     font-weight: 600;
     color: var(--teal-300);
     text-transform: uppercase;
@@ -1448,7 +1448,7 @@
 
 .groceryaisle-timeline-desc {
     color: rgba(255, 255, 255, 0.7);
-    font-size: 0.95rem;
+    font-size: var(--text-body);
     line-height: 1.6;
 }
 
@@ -1481,7 +1481,7 @@
 }
 
 .groceryaisle-roadmap-item span {
-    font-size: 0.95rem;
+    font-size: var(--text-body);
     color: var(--text-secondary);
 }
 
@@ -1525,7 +1525,7 @@
 
 .groceryaisle-roadmap-phase-badge {
     display: inline-block;
-    font-size: 0.75rem;
+    font-size: var(--text-small);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -1592,7 +1592,7 @@
 }
 
 .groceryaisle-roadmap-item span {
-    font-size: 0.95rem;
+    font-size: var(--text-body);
     color: rgba(255, 255, 255, 0.5);
 }
 
@@ -1615,7 +1615,7 @@
     text-decoration: none;
     border-radius: 100px;
     font-weight: 600;
-    font-size: 1rem;
+    font-size: var(--text-body);
     overflow: hidden;
     cursor: pointer;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -1789,7 +1789,7 @@
 }
 
 .groceryaisle-success-card-label {
-    font-size: 0.75rem;
+    font-size: var(--text-small);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -1798,7 +1798,7 @@
 }
 
 .groceryaisle-success-card-desc {
-    font-size: 0.9rem;
+    font-size: var(--text-body);
     color: var(--text-secondary);
     line-height: 1.65;
 }
@@ -1904,13 +1904,9 @@
     }
 
     .groceryaisle-feature-desc {
-        font-size: 0.92rem;
         margin-bottom: 1rem;
     }
 
-    .groceryaisle-feature-list span {
-        font-size: 0.88rem;
-    }
 
     .groceryaisle-feature-list {
         gap: 0.5rem;
@@ -1947,13 +1943,7 @@
         font-size: clamp(1.5rem, 2.8vw, 2.2rem);
     }
 
-    .groceryaisle-split-desc {
-        font-size: 0.92rem;
-    }
 
-    .groceryaisle-split-list li {
-        font-size: 0.88rem;
-    }
 
     /* Widget — stay 2-col */
     .groceryaisle-widget-showcase {
@@ -1961,10 +1951,6 @@
         gap: 2rem;
     }
 
-    /* Section titles */
-    .groceryaisle-section-subtitle {
-        font-size: 0.98rem;
-    }
 
     /* Roadmap */
     .groceryaisle-roadmap-timeline {
@@ -2012,7 +1998,6 @@
 
     .groceryaisle-hero-description {
         text-align: center;
-        font-size: 0.98rem;
     }
 
     /* Feature blocks — tighter but still side-by-side */
@@ -2029,13 +2014,7 @@
         width: 100%;
     }
 
-    .groceryaisle-feature-desc {
-        font-size: 0.875rem;
-    }
 
-    .groceryaisle-feature-list span {
-        font-size: 0.82rem;
-    }
 
     .groceryaisle-feature-list svg {
         width: 16px;
@@ -2073,13 +2052,7 @@
         font-size: clamp(1.3rem, 3vw, 1.8rem);
     }
 
-    .groceryaisle-split-desc {
-        font-size: 0.875rem;
-    }
 
-    .groceryaisle-split-list li {
-        font-size: 0.82rem;
-    }
 
     /* Widget — still 2-col */
     .groceryaisle-widget-showcase {
@@ -2170,7 +2143,6 @@
     }
 
     .groceryaisle-feature-desc {
-        font-size: 0.95rem;
         text-align: left;
         margin-bottom: 1rem;
     }
@@ -2181,9 +2153,6 @@
         text-align: left;
     }
 
-    .groceryaisle-feature-list span {
-        font-size: 0.9rem;
-    }
 
     /* Images: left-aligned, sensible size */
     .groceryaisle-split-visual-display {
@@ -2262,7 +2231,6 @@
     .groceryaisle-split-desc,
     .groceryaisle-split-content .groceryaisle-feature-desc {
         text-align: center;
-        font-size: 0.95rem;
     }
 
     .groceryaisle-split-list {
@@ -2380,9 +2348,6 @@
         padding: 8rem 1rem 2rem;
     }
 
-    .groceryaisle-hero-description {
-        font-size: 0.875rem;
-    }
 
     .groceryaisle-hero-actions {
         flex-direction: column;
@@ -2409,9 +2374,6 @@
         padding: 3rem 1rem;
     }
 
-    .groceryaisle-section-subtitle {
-        font-size: 0.875rem;
-    }
 
     .groceryaisle-split-visual-display img,
     .groceryaisle-coupons-phone,
@@ -2528,7 +2490,7 @@
     border-radius: 100px;
     box-shadow: 0 4px 20px rgba(16, 42, 80, 0.1), 0 1px 4px rgba(16, 42, 80, 0.06);
     font-family: 'Inter', sans-serif;
-    font-size: 0.82rem;
+    font-size: var(--text-small);
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -2569,7 +2531,6 @@
         bottom: 1.25rem;
         right: 1.25rem;
         padding: 0.5rem 0.85rem 0.5rem 0.7rem;
-        font-size: 0.75rem;
     }
 }
 /* ─── Hero video card ─────────────────────────────────────────────────────── */
@@ -2808,7 +2769,7 @@
 }
 
 .pf-why-label {
-    font-size: 0.8rem;
+    font-size: var(--text-small);
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;

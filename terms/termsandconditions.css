@@ -7,7 +7,7 @@
 
 .page-hero-label {
     display: inline-block;
-    font-size: 0.85rem;
+    font-size: var(--text-small);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.1em;
@@ -34,7 +34,7 @@
 }
 
 .page-hero-subtitle {
-    font-size: 1.15rem;
+    font-size: var(--text-body);
     color: var(--text-secondary);
     max-width: 600px;
     margin: 0 auto;
@@ -95,7 +95,7 @@
 }
 
 .terms-meta-label {
-    font-size: 0.75rem;
+    font-size: var(--text-small);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -103,7 +103,7 @@
 }
 
 .terms-meta-value {
-    font-size: 1rem;
+    font-size: var(--text-body);
     font-weight: 600;
     color: var(--text-primary);
 }
@@ -121,7 +121,7 @@
 
 /* ============ TERMS CONTENT ============ */
 .terms-intro {
-    font-size: 1.05rem;
+    font-size: var(--text-body);
     color: var(--text-secondary);
     line-height: 1.8;
     margin-bottom: 2.5rem;
@@ -157,8 +157,16 @@
     line-height: var(--h2-compact-line-height);
 }
 
+.terms-subheading {
+    margin: 1.75rem 0 0.75rem;
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+}
+
 .terms-section-block > p {
-    font-size: 1rem;
+    font-size: var(--text-body);
     color: var(--text-secondary);
     line-height: 1.8;
     margin-bottom: 1rem;
@@ -179,7 +187,7 @@
     position: relative;
     padding-left: 2rem;
     margin-bottom: 1rem;
-    font-size: 1rem;
+    font-size: var(--text-body);
     color: var(--text-secondary);
     line-height: 1.8;
 }
@@ -266,7 +274,7 @@
 }
 
 .terms-footer-content p {
-    font-size: 0.95rem;
+    font-size: var(--text-body);
     color: rgba(255, 255, 255, 0.85);
     line-height: 1.6;
     margin: 0;
@@ -299,7 +307,6 @@
 
     .terms-intro {
         padding: 1.5rem;
-        font-size: 1rem;
     }
 
     .terms-heading {
@@ -320,12 +327,8 @@
 @media (max-width: 480px) {
     .terms-list li {
         padding-left: 1.5rem;
-        font-size: 0.95rem;
     }
 
-    .terms-section-block > p {
-        font-size: 0.95rem;
-    }
 }
 
 /* ============ PRINT STYLES ============ */
